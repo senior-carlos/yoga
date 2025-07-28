@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Административная панель - Рассылка</title>
+    <link rel="icon" th:href="@{/images/th_title_logotip.ico}" type="image/x-icon"/>
+    <link rel="stylesheet" th:href="@{/css/th_admin_panel.css}"/>
+    <link rel="stylesheet" th:href="@{/css/th_admin_panel_mail.css}"/>
+    <script th:src="@{/js/adminPanel.js}" defer></script>
+    <script th:src="@{/js/mailForm.js}" defer></script>
+</head>
+<body>
+<!-- Левая панель -->
+<div class="sidebar">
+    <div class="sidebar-header">
+        <h2>Панель администратора</h2>
+    </div>
+    <ul class="sidebar-menu">
+        <li><a th:href="@{/admin/cabinet}">Главная</a></li>
+        <li class="choosen-menu">Почта</li>
+        <li><a th:href="@{/admin/clients}">База данных</a></li>
+        <li>
+            <form th:action="@{/logout}" th:method="POST">
+                <a th:href="@{/logout}" class="button">Выйти</a>
+            </form>
+        </li>
+    </ul>
+</div>
+
+<!-- Основной контент -->
+<div class="main-content">
+    <h1 class="page-title">Рассылка писем</h1>
+
+    <div class="mail-form-container">
+        <form id="mailForm" class="mail-form">
+            <!-- Получатели -->
+            <div class="form-group">
+                <label for="recipients">Получатели:</label>
+                <div class="recipients-input">
+                    <textarea id="recipients" name="recipients" placeholder="Введите email адреса через запятую или каждый с новой строки" required></textarea>
+                    <div class="recipients-buttons">
+                        <button type="button" id="loadAllUsers" class="btn-secondary">Загрузить всех пользователей</button>
+                        <button type="button" id="loadUsersWithCourses" class="btn-secondary">Пользователи с курсами</button>
+                    </div>
+                </div>
+                <small class="help-text">Введите email адреса получателей через запятую или каждый с новой строки</small>
+            </div>
+
+            <!-- Тема письма -->
+            <div class="form-group">
+                <label for="subject">Тема письма:</label>
+                <input type="text" id="subject" name="subject" placeholder="Введите тему письма" required>
+            </div>
+
+            <!-- Текст письма -->
+            <div class="form-group">
+                <label for="text">Текст письма:</label>
+                <textarea id="text" name="text" rows="10" placeholder="Введите текст письма" required></textarea>
+            </div>
+
+            <!-- Опции отправки -->
+            <div class="form-group">
+                <label>Время отправки:</label>
+                <div class="send-options">
+                    <div class="radio-group">
+                        <input type="radio" id="sendNow" name="sendType" value="now" checked>
+                        <label for="sendNow">Отправить сейчас</label>
+                    </div>
+                    <div class="radio-group">
+                        <input type="radio" id="sendScheduled" name="sendType" value="scheduled">
+                        <label for="sendScheduled">Запланировать отправку</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Поле для выбора времени (скрыто по умолчанию) -->
+            <div class="form-group" id="scheduledTimeGroup" style="display: none;">
+                <label for="scheduledTime">Дата и время отправки:</label>
+                <input type="datetime-local" id="scheduledTime" name="scheduledTime">
+            </div>
+
+            <!-- Кнопки -->
+            <div class="form-actions">
+                <button type="submit" id="sendButton" class="btn-primary">Отправить письма</button>
+                <button type="button" id="previewButton" class="btn-secondary">Предпросмотр</button>
+                <button type="reset" class="btn-secondary">Очистить форму</button>
+            </div>
+        </form>
+
+        <!-- Предпросмотр письма -->
+        <div id="previewModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Предпросмотр письма</h2>
+                <div id="previewContent">
+                    <p><strong>Получатели:</strong> <span id="previewRecipients"></span></p>
+                    <p><strong>Тема:</strong> <span id="previewSubject"></span></p>
+                    <div><strong>Текст:</strong></div>
+                    <div id="previewText" class="preview-text"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Результат отправки -->
+        <div id="result" class="result-message" style="display: none;"></div>
+    </div>
+</div>
+</body>
+</html>

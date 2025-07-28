@@ -1,0 +1,31 @@
+{
+  "DescriptionCourseTelegram":
+  [
+    {
+      "course": "YOGA_PLUS_FIFTY",
+      "description": "Данная Йога предназначена для 50 + "
+    },
+    {
+      "course": "YOGA_FOR_HEALTH",
+      "description": "Йога - здоровье для поддержки здоровья "
+    },
+    {
+      "course": "YOGA_BACK",
+      "description": "Йога - спина предназначена для восстановления спины"
+    },
+
+    {
+      "course": "YOGA_PLUS_FORTY",
+      "description": "Данная Йога предназначена для 40 + "
+    },
+    {
+      "course": "YOGA_FOR_STOMACH",
+      "description": "Йога - здоровье живота "
+    },
+    {
+      "course": " YOGA_FOR_EVERYONE",
+      "description": "Йога - для всех"
+    }
+  ]
+
+}

@@ -1,0 +1,169 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.4.0'
+    id 'io.spring.dependency-management' version '1.1.6'
+}
+
+group = 'com.sam'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+//configurations {
+//    compileOnly {
+//        extendsFrom annotationProcessor
+//    }
+//    all {
+//        // Убираем возможные конфликты версий
+//        resolutionStrategy {
+//            eachDependency { DependencyResolveDetails details ->
+//                // Принудительно используем актуальные версии JUnit
+//                if (details.requested.group.startsWith('org.junit')) {
+//                    details.useVersion '5.10.0'
+//                }
+//                // Принудительно используем актуальные версии Mockito
+//                if (details.requested.group.startsWith('org.mockito')) {
+//                    details.useVersion '5.5.0'
+//                }
+//            }
+//            // Отключаем конфликтующие модули
+//            exclude group: 'junit', module: 'junit'
+//            exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
+//        }
+//    }
+//}
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    // Версии зависимостей
+    mapstructVersion = '1.6.3'
+    lombokVersion = '1.18.30'
+    junitPlatformVersion = '5.12.1'
+    junitJupiterVersion = '5.12.1'
+    testcontainersVersion = '1.20.6'
+    mockitoVersion = '5.5.0'
+    assertjVersion = '3.24.2'
+}
+
+dependencies {
+    // Spring Boot Starters
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-mail'
+//    implementation("com.github.ulisesbocchio:jasypt-spring-boot-starter:3.0.5")
+
+    // Вспомогательные библиотеки
+    implementation 'com.googlecode.libphonenumber:libphonenumber:8.13.52'
+    implementation 'me.paulschwarz:spring-dotenv:2.3.0'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.7.0'
+    implementation 'org.telegram:telegrambots-spring-boot-starter:6.9.7.1'
+    implementation 'io.github.cdimascio:dotenv-java:3.1.0'
+
+    // Lombok
+    compileOnly "org.projectlombok:lombok:${lombokVersion}"
+    annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+
+    // MapStruct
+    implementation "org.mapstruct:mapstruct:${mapstructVersion}"
+    annotationProcessor "org.mapstruct:mapstruct-processor:${mapstructVersion}"
+
+    // База данных
+    runtimeOnly 'org.postgresql:postgresql'
+
+    // JUnit Platform BOM (Bill Of Materials)
+    testImplementation platform("org.junit:junit-bom")
+
+    // Основные тестовые зависимости
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+
+    // JUnit Jupiter
+    testImplementation "org.junit.jupiter:junit-jupiter-api"
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine"
+    testImplementation 'org.junit.platform:junit-platform-suite'
+    testImplementation("com.icegreen:greenmail:2.1.3")
+
+    // Testcontainers
+    testImplementation "org.testcontainers:junit-jupiter"
+    testImplementation "org.testcontainers:postgresql"
+
+    // Mockito
+    testImplementation "org.mockito:mockito-core:${mockitoVersion}"
+    testImplementation "org.mockito:mockito-junit-jupiter:${mockitoVersion}"
+
+    // AssertJ
+    testImplementation "org.assertj:assertj-core:${assertjVersion}"
+
+    // Для обработки аннотаций в тестах
+    testAnnotationProcessor "org.mapstruct:mapstruct-processor:${mapstructVersion}"
+    testAnnotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+
+    // https://mvnrepository.com/artifact/org.springframework.security/spring-security-crypto
+    implementation("org.springframework.security:spring-security-crypto:6.4.4")
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed"
+        showExceptions true
+        exceptionFormat "full"
+        showCauses true
+        showStackTraces true
+    }
+    systemProperties = [
+            'junit.jupiter.execution.parallel.enabled': 'false',
+            'junit.jupiter.extensions.autodetection.enabled': 'true',
+            'junit.jupiter.testinstance.lifecycle.default': 'per_class'
+    ]
+    filter {
+        includeTestsMatching "*Test"
+        includeTestsMatching "*Tests"
+        includeTestsMatching "*TestCase"
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs = [
+            '-Amapstruct.suppressGeneratorTimestamp=true',
+            '-Amapstruct.suppressGeneratorVersionInfoComment=true',
+            '-Amapstruct.verbose=true'
+    ]
+}
+
+// Дополнительная очистка перед тестами
+tasks.named('test') {
+    dependsOn 'cleanTest'
+    maxHeapSize = "2G"
+    forkEvery = 100
+    maxParallelForks = Runtime.runtime.availableProcessors().intdiv(2) ?: 1
+}
+test {
+    testLogging {
+        events "failed"
+        exceptionFormat "full"
+    }
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src/main/java']
+        }
+    }
+    test {
+        java {
+            srcDirs = ['src/test/java']
+        }
+    }
+}

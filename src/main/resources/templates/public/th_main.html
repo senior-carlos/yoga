@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Yoga Courses</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" th:href="@{/images/th_title_logotip.ico}" type="image/x-icon"/>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/th_main.css}"/>
+</head>
+<body>
+<header>
+    <div class="logo-container">
+        <img th:src="@{/images/th_pic_name_company.png}" alt="Yoga Logo" class="logo">
+    </div>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#courses">Courses</a>
+    <a href="#register">Register</a>
+</nav>
+
+<div class="container">
+    <section id="about">
+        <h2>About Us</h2>
+        <p>Welcome to our yoga platform. Our mission is to help you find harmony and balance through expertly designed
+            yoga courses. Whether you're a beginner or a seasoned practitioner, we have something for you.</p>
+    </section>
+
+    <section id="courses" class="courses">
+        <h2>Our Courses</h2>
+        <div class="course">
+            <h3>Beginner Yoga</h3>
+            <p>Perfect for those starting their yoga journey.</p>
+        </div>
+        <div class="course">
+            <h3>Advanced Flow</h3>
+            <p>Challenge yourself with advanced techniques.</p>
+        </div>
+        <div class="course">
+            <h3>Mindfulness and Meditation</h3>
+            <p>Learn to relax and focus your mind.</p>
+        </div>
+    </section>
+
+    <section id="register" class="form-section">
+        <h2>Register for a Course</h2>
+        <form th:action="@{/buy-course}" th:method="POST" th:object="${userCoursesDto}" id="userForm" novalidate>
+<!--            <input type="hidden" name="_csrf" th:value="${_csrf.token}" />-->
+            <div th:if="${#fields.hasGlobalErrors()}" class="global-errors">
+                <p th:each="err : ${#fields.globalErrors()}" th:text="${err}" class="error"></p>
+            </div>
+            <div>
+                <label for="name">Name:</label>
+                <input type="text" id="name" th:field="*{name}" onblur="validateName()"/>
+                <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="error"></p>
+                <span id="nameError" class="error"></span>
+            </div>
+            <div>
+                <label for="email">Email:</label>
+                <input type="email" id="email" th:field="*{email}" onblur="validateEmail()"/>
+                <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error"></p>
+                <span id="emailError" class="error"></span>
+            </div>
+            <div>
+                <label for="course">Course:</label>
+                <select id="course" th:field="*{course}" onchange="validateCourse()">
+                    <option value="">Select a course</option>
+                    <option th:each="course : ${courses}" th:value="${course.name}"
+                            th:text="${course.parameter}"></option>
+                </select>
+
+                <p id="courseErrorBack" th:if="${#fields.hasErrors('course')}" th:errors="*{course}" class="error"></p>
+                <span id="courseErrorFront" class="error"></span>
+            </div>
+            <button type="submit">Submit</button>
+            <script th:inline="javascript">
+                /* Прокрутка к секции с ошибкой */
+                let errorAnchor = /*[[${errorAnchor}]]*/ 'null';
+                if (errorAnchor && errorAnchor !== 'null') {
+                    document.getElementById(errorAnchor).scrollIntoView({ behavior: 'auto' });
+                }
+            </script>
+        </form>
+    </section>
+</div>
+
+<footer>
+    <p>&copy; 2025 Yoga Courses. All rights reserved.</p>
+</footer>
+
+<script th:src="@{/js/main.js}" defer></script>
+<script th:src="@{/js/isCorrectField.js}" defer></script>
+
+</body>
+</html>
+
+
+<!--<!DOCTYPE html>-->
+<!--<html xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <title>Yoga</title>-->
+<!--    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>-->
+<!--    <link rel="stylesheet" type="text/css" media="all" th:href="@{/css/th_main.css}"/>-->
+<!--</head>-->
+<!--<body>-->
+<!--<div class="container">-->
+<!--    <h1>User and Activity Form</h1>-->
+<!--    <form th:action="@{/}" method="post" th:object="${userCoursesDto}" id="userForm" novalidate>-->
+<!--        <div>-->
+<!--            <label for="name">Name:</label>-->
+<!--            <input type="text" id="name" th:field="*{name}"   onblur="validateName()"/>-->
+<!--            <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="error"></p>-->
+<!--            <span id="nameError" style="color: red;"></span>-->
+<!--        </div>-->
+<!--        <div>-->
+<!--            <label for="email">Email:</label>-->
+<!--            <input type="email" id="email" th:field="*{email}"  onblur="validateEmail()"/>-->
+<!--            <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error"></p>-->
+<!--            <span id="emailError" style="color: red;"></span>-->
+<!--        </div>-->
+<!--        <div>-->
+<!--            <label for="course">Course:</label>-->
+<!--            <select id="course" th:field="*{course}"  onchange="validateCourse()">-->
+<!--                <option value="">Выберите курс</option>-->
+<!--                <option th:each="course : ${courses}"-->
+<!--                        th:value="${course.name()}"-->
+<!--                        th:text="${course.parameter}"></option>-->
+<!--            </select>-->
+<!--            <p id="courseErrorBack" th:if="${#fields.hasErrors('course')}" th:errors="*{course}" class="error"></p>-->
+<!--            <span id="courseErrorFront" style="color: red;"></span>-->
+<!--        </div>-->
+<!--        <button type="submit">Отправить</button>-->
+<!--    </form>-->
+
+<!--</div>-->
+
+<!--<script th:src="@{/js/main.js}" defer></script>-->
+<!--<script th:src="@{/js/isCorrectField.js}" defer></script>-->
+<!--</body>-->
+<!--</html>-->
+
+
+
