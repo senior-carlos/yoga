@@ -78,7 +78,6 @@ public class MainRestController {
     }
 
 
-
     @DeleteMapping(value = "/user_delete_id/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> deleteUserById(@PathVariable Long id) {
         var user = yogaUsersService.findUserById(id);

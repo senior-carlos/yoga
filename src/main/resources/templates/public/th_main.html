@@ -9,26 +9,60 @@
 </head>
 <body>
 <header>
-    <div class="logo-container">
-        <img th:src="@{/images/th_pic_name_company.png}" alt="Yoga Logo" class="logo">
+    <div class="header-container">
+        <div class="logo-container">
+            <img th:src="@{/images/th_pic_name_company.png}" alt="Yoga Logo" class="logo">
+        </div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#courses">Courses</a>
+            <a href="#register">Register</a>
+        </nav>
     </div>
 </header>
 
-<nav>
-    <a href="#about">About</a>
-    <a href="#courses">Courses</a>
-    <a href="#register">Register</a>
-</nav>
 
 <div class="container">
-    <section id="about">
-        <h2>About Us</h2>
-        <p>Welcome to our yoga platform. Our mission is to help you find harmony and balance through expertly designed
-            yoga courses. Whether you're a beginner or a seasoned practitioner, we have something for you.</p>
-    </section>
+    <section id="carousel">
+        <div class="carousel-container">
+            <div class="carousel-slide">
+                <div class="slide-item">
+                    <img th:src="@{/images/about_me/01.png}" alt="Yoga Photo 1">
+                </div>
+                <div class="slide-item">
+                    <img th:src="@{/images/about_me/02.png}" alt="Yoga Photo 2">
+                </div>
+                <div class="slide-item">
+                    <img th:src="@{/images/about_me/03.png}" alt="Yoga Photo 3">
+                </div>
+                <div class="slide-item">
+                    <img th:src="@{/images/about_me/04.png}" alt="Yoga Photo 4">
+                </div>
+                <div class="slide-item">
+                    <img th:src="@{/images/about_me/05.png}" alt="Yoga Photo 5">
+                </div>
+                <div class="slide-item">
+                    <img th:src="@{/images/about_me/06.png}" alt="Yoga Photo 6">
+                </div>
+                <div class="slide-item">
+                    <img th:src="@{/images/about_me/07.png}" alt="Yoga Photo 7">
+                </div>
+                <div class="slide-item">
+                    <img th:src="@{/images/about_me/08.png}" alt="Yoga Photo 8">
+                </div>
+            </div>
 
+            <!-- Навигационные стрелки -->
+            <button class="carousel-btn carousel-btn-prev" onclick="moveSlide(-1)">
+                &#10094;
+            </button>
+            <button class="carousel-btn carousel-btn-next" onclick="moveSlide(1)">
+                &#10095;
+            </button>
+        </div>
+    </section>
     <section id="courses" class="courses">
-        <h2>Our Courses</h2>
+        <h2 class="register">Our Courses</h2>
         <div class="course">
             <h3>Beginner Yoga</h3>
             <p>Perfect for those starting their yoga journey.</p>
@@ -44,7 +78,7 @@
     </section>
 
     <section id="register" class="form-section">
-        <h2>Register for a Course</h2>
+        <h2 class="register">Register for a Course</h2>
         <form th:action="@{/buy-course}" th:method="POST" th:object="${userCoursesDto}" id="userForm" novalidate>
 <!--            <input type="hidden" name="_csrf" th:value="${_csrf.token}" />-->
             <div th:if="${#fields.hasGlobalErrors()}" class="global-errors">

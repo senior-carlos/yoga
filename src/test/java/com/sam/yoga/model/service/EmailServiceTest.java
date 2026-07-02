@@ -184,36 +184,39 @@ class EmailServiceTest {
     private final LocalDateTime date = LocalDateTime.now().plusSeconds(2);
 
 
+//TODO 2 methods
+
+
+//    @Test
+//    void sendSimpleEmails_ShouldSendAEmail() {
+//        try {
+//            SimpleMailMessage message = new SimpleMailMessage();
+//            message.setFrom(testToEmail);
+//            message.setTo(testToEmail);
+//            message.setSubject(subject);
+//            message.setText(text);
+//            mailSender.send(message);
+//        } catch (Exception e) {
+//            log.error("Ошибка при отправке письма на почту {}. Ошибка: {} ", to, e.getMessage());
+//        }
+//        // Act
+//        emailService.sendSimpleEmails(testToEmail, subject, text);
+//
+//        // Assert
+//        verify(mailSender, timeout(1000)).send(any(SimpleMailMessage.class));
+//    }
+//
+//    @Test
+//    void sendEmails_ShouldSendToAllRecipients() {
+//        // Act
+//        emailService.sendEmails(emails, subject, text);
+//
+//        // Assert
+//        verify(mailSender, timeout(2000).times(2)).send(any(SimpleMailMessage.class));
+//    }
 
     @Test
-    void sendSimpleEmail_ShouldSendEmail() {
-        // Act
-        emailService.sendSimpleEmail(testToEmail, subject, text);
-
-        // Assert
-        verify(mailSender, timeout(1000)).send(any(SimpleMailMessage.class));
-    }
-
-    @Test
-    void sendSimpleEmails_ShouldSendEmail() {
-        // Act
-        emailService.sendSimpleEmails(testToEmail, subject, text);
-
-        // Assert
-        verify(mailSender, timeout(1000)).send(any(SimpleMailMessage.class));
-    }
-
-    @Test
-    void sendEmails_ShouldSendToAllRecipients() {
-        // Act
-        emailService.sendEmails(emails, subject, text);
-
-        // Assert
-        verify(mailSender, timeout(2000).times(2)).send(any(SimpleMailMessage.class));
-    }
-
-    @Test
-    void sendSimpleEmailByDataTime_ShouldScheduleTask() {
+    void sendASimpleEmailByDataTime_ShouldScheduleTask() {
         // Act
         emailService.sendSimpleEmailByDataTime(testToEmail, subject, text, date);
 

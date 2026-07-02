@@ -94,9 +94,9 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(auth -> auth
 //                        .requestMatchers(HttpMethod.POST, "/").permitAll()
-                        .requestMatchers(ADMIN_MATCHERS).hasRole("ADMIN")
-                        .requestMatchers(PUBLIC_MATCHERS).permitAll()
-                        .anyRequest().authenticated()
+                                .requestMatchers(ADMIN_MATCHERS).hasRole("ADMIN")
+                                .requestMatchers(PUBLIC_MATCHERS).permitAll()
+                                .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
                         .loginPage("/auth/")
@@ -114,8 +114,11 @@ public class SecurityConfig {
                 )
                 // ✅ Включаем CSRF-защиту
                 .csrf(csrf -> csrf
+                        .ignoringRequestMatchers("/api/email/send")
                         .csrfTokenRepository(new HttpSessionCsrfTokenRepository())
-                        .csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler()))
+                        .csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler())
+                )
+
                 // ✅ Включаем CORS
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))//Чтобы настроить CORS более гибко, можно создать отдельный CorsConfigurationSource.
                 .headers(headers -> headers

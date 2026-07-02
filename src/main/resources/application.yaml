@@ -4,6 +4,7 @@ services:
 
 
 spring:
+
   web:
     resources:
       static-locations: classpath:/static/, classpath:/public/, classpath:/resources/, classpath:/META-INF/resources/
@@ -72,8 +73,9 @@ spring:
   thymeleaf:
     enabled: false
   mail:
-    host: smtp.gmail.com
-    port: 587
+#    3Cahupg8GcU6qpsDQYwo
+    host: smtp.mail.ru
+    port: 587 #465
     username: ${ADMIN_EMAIL}
     password: ${ADMIN_EMAIL_PASSWORD}  # Не основной пароль от почты!
     protocol: smtp
@@ -83,9 +85,14 @@ spring:
           auth: true
           starttls:
             enable: true  # Шифрование TLS
-          connectiontimeout: 5000
-          timeout: 5000
-          writetimeout: 5000
+          ssl:
+            trust: smtp.mail.ru
+            connectiontimeout: 5000
+            timeout: 5000
+            writetimeout: 5000
+#          connectiontimeout: 5000
+#          timeout: 5000
+#          writetimeout: 5000
 
 logging:
   level:

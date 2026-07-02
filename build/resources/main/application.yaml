@@ -1,0 +1,255 @@
+services:
+  postgres:
+    restart: always
+
+
+spring:
+
+  web:
+    resources:
+      static-locations: classpath:/static/, classpath:/public/, classpath:/resources/, classpath:/META-INF/resources/
+      cache:
+        period: 0
+        chain:
+          cache: false
+          compressed: true
+          enabled: true
+          html-application-cache: false
+  mvc:
+    static-path-pattern: /**
+  main:
+    allow-bean-definition-overriding: true
+  config:
+    import: file:.env[.properties]
+  profiles:
+    active: prod #//TODO change test prod
+  messages:
+    basename: telegram
+    encoding: UTF-8
+  security:
+    user:
+      name: ${ADMIN_EMAIL}
+      password: ${ADMIN_PASSWORD}
+      roles: ADMIN
+
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/yoga
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 100
+      minimum-idle: 10
+      idle-timeout: 30000
+      connection-timeout: 30000
+      max-lifetime: 1800000
+  jpa:
+    show-sql: true
+    format-sql: true
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        default_batch_fetch_size: 20
+        jdbc.batch_size: 20
+#  liquibase:
+#    changeLog: "classpath:db/changelog.sql"
+  jackson:
+    visibility:
+      field: any
+      getter: any
+      setter: any
+      is-getter: none
+  cache:
+    cache-names: users
+    caffeine.spec: maximumSize=10000,expireAfterAccess=5m
+  sql:
+    init:
+      mode: always
+  thymeleaf:
+    enabled: false
+  mail:
+#    3Cahupg8GcU6qpsDQYwo
+    host: smtp.mail.ru
+    port: 587 #465
+    username: ${ADMIN_EMAIL}
+    password: ${ADMIN_EMAIL_PASSWORD}  # Не основной пароль от почты!
+    protocol: smtp
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true  # Шифрование TLS
+          ssl:
+            trust: smtp.mail.ru
+            connectiontimeout: 5000
+            timeout: 5000
+            writetimeout: 5000
+#          connectiontimeout: 5000
+#          timeout: 5000
+#          writetimeout: 5000
+
+logging:
+  level:
+    org.springframework:
+      web: DEBUG
+      security: DEBUG
+      mail: DEBUG
+      jdbc.datasource: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    org.thymeleaf: DEBUG
+
+server:
+  forward-headers-strategy: framework
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+  port: 8082
+
+springdoc:
+  swagger-ui:
+    path: /custom-swagger-ui
+    enabled: true
+  api:
+    contact:
+      name: Sam
+      email: john.doe@example.com
+      url: https://example.com
+    description: API
+    title: Yoga
+    version: 1.0.0
+crypto_service:
+  ENCRYPTION_PASSWORD: ${ENCRYPTION_PASSWORD}
+  ENCRYPTION_SALT: ${ENCRYPTION_SALT}
+
+#jasypt:
+#  encryptor:
+#    output-type: base64
+#    algorithm: PBEWITHHMACSHA512ANDAES_256 # Безопасный алгоритм
+#    iv-generator-classname: org.jasypt.iv.RandomIvGenerator # Обязательно для AES-GCM
+#    password: ${JASYPT_ENCRYPTION_PASSWORD} # Ключ из переменных окружения
+
+
+
+
+  #    spring.messages.basename=messages
+#    spring.mvc.locale=ru_RU
+#    spring.mvc.locale-resolver=accept-header
+#telegram:
+#  bot:
+#    token: 7080744839:AAG9Zpnw_NvKtfssL9yqjIiaPGAtJ-Dhi_Q
+#    username: yogs_2025_bot
+#  telegram.support.group.id=-YOUR_SUPPORT_GROUP_CHAT_ID  # Замените на ID вашей группы поддержки
+
+
+#  thymeleaf:
+#    prefix: classpath:/templates/
+#    suffix: .html
+#    mode: HTML
+#    encoding: UTF-8
+#    cache: false  # Set to true in production
+#    enabled: true
+#  messages:
+#    basename: demo-1
+#    encoding: UTF-8
+
+
+
+
+
+
+
+
+
+##  https://docs.spring.io/spring-boot/docs/current/reference/html/common-application-properties.html
+#app:
+#  host-url: http://localhost:8082
+#  mail-sending-props:
+#    core-pool-size: 8
+#    max-pool-size: 100
+#
+#services:
+#  postgres:
+#    restart: always
+#
+## Основные настройки Spring //TODO thymeleaf
+#spring:
+##  profiles:
+##    active: dev #//TODO change
+#  messages:
+#    basename: demo-1
+#    encoding: UTF-8
+#  datasource:
+#    url: jdbc:postgresql://localhost:5432/yoga
+#    username: sam
+#    password: 1234
+#    driver-class-name: org.postgresql.Driver
+#
+#  jpa:
+#    show-sql: true
+#    format-sql: true
+#    open-in-view: false
+#    hibernate:
+#      ddl-auto: create-drop
+#    properties:
+#      hibernate:
+#        ddl-auto: update
+#        dialect: org.hibernate.dialect.PostgreSQLDialect
+#        format_sql: true
+#        default_batch_fetch_size: 20
+#        jdbc.batch_size: 20
+##    driver-class-name: org.postgresql.Driver
+##  jpa:
+##    show-sql: true
+##    format-sql: true
+##    open-in-view: false
+##    hibernate:
+##      ddl-auto: update
+##      dialect: org.hibernate.dialect.PostgreSQLDialect
+##    properties:
+##      hibernate:
+##        format_sql: true
+##        default_batch_fetch_size: 20
+##        jdbc.batch_size: 20
+##      jakarta.persistence.jdbc.url: jdbc:postgresql://localhost:5432/yoga
+#  liquibase:
+#    changeLog: "classpath:db/changelog.sql"
+#  jackson:
+#    visibility:
+#      field: any
+#      getter: none
+#      setter: none
+#      is-getter: none
+#  cache:
+#    cache-names: users
+#    caffeine.spec: maximumSize=10000,expireAfterAccess=5m
+#  sql:
+#    init:
+#      mode: always
+#logging:
+#  level:
+#    org.springframework.jdbc.datasource: DEBUG
+#    org.hibernate.SQL: DEBUG
+#    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+#
+#
+## Настройки сервера
+#server:
+#  forward-headers-strategy: framework
+#  servlet:
+#    encoding:
+#      charset: UTF-8
+#      enabled: true
+#      force: true
+#  port: 8082
+#
+## Настройки Swagger
+#springdoc.swagger-ui.path: /doc

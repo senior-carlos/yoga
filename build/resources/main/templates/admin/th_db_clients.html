@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Административная панель</title>
+    <link rel="icon" th:href="@{/images/th_title_logotip.ico}" type="image/x-icon"/>
+    <link rel="stylesheet" th:href="@{/css/th_admin_panel.css}"/>
+    <script th:src="@{/js/adminPanel.js}" defer></script>
+</head>
+<body>
+<!-- Левая панель -->
+<div class="sidebar">
+    <div class="sidebar-header">
+        <h2>Панель администратора</h2>
+    </div>
+    <ul class="sidebar-menu">
+        <li><a th:href="@{/admin/cabinet}">Главная</a></li>
+        <li><a th:href="@{/admin/mail}">Почта</a></li>
+        <li class="choosen-menu">База данных</li>
+        <li>
+            <form th:action="@{/logout}" th:method="POST">
+                <a th:href="@{/logout}" class="button">Выйти</a>
+            </form>
+        </li>
+    </ul>
+</div>
+
+<!-- Основной контент -->
+<div class="main-content">
+    <h1 class="page-title">База данных клиентов</h1>
+
+    <!-- Таблица пользователей -->
+    <div class="user-info-main">
+        <table class="user-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Имя</th>
+                <th>Email</th>
+                <th>Приобретенные курсы</th>
+                <th>Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="user : ${users}">
+                <td th:text="${user.getId()}"></td>
+                <td>
+                    <span class="user-name" th:text="${user.getName()}"></span>
+                    <input type="text" class="edit-name" style="display: none;" th:value="${user.getName()}">
+                </td>
+                <td th:text="${user.getEmail()}"></td>
+                <td>
+                    <span class="user-courses"
+                          th:text="${#strings.listJoin(user.getActivities().![course.name()], ', ')}"></span>
+                    <select class="edit-courses" multiple style="display: none;" th:data-user-id="${user.getId()}">
+                        <option th:each="course : ${allCourses}"
+                                th:value="${course.name()}"
+                                th:text="${course.parameter}"
+                                th:selected="${user.getActivities().?[course == #this].size() > 0}"></option>
+                    </select>
+                </td>
+                <td>
+                    <button class="edit-btn button" th:data-user-id="${user.getId()}">Редактировать</button>
+                    <button class="save-btn button" style="display: none;" th:data-user-id="${user.getId()}">Сохранить</button>
+                    <button class="cancel-btn button" style="display: none;">Отмена</button>
+                    <button class="delete-btn button" th:data-user-id="${user.getId()}">Удалить</button>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Административная панель</title>
+    <link rel="icon" th:href="@{/images/th_title_logotip.ico}" type="image/x-icon"/>
+    <link rel="stylesheet" th:href="@{/css/th_admin_panel.css}"/>
+    <script th:src="@{/js/adminPanel.js}" defer></script>
+</head>
+<body>
+<!-- Левая панель -->
+<div class="sidebar">
+    <div class="sidebar-header">
+        <h2>Панель администратора</h2>
+    </div>
+    <ul class="sidebar-menu">
+        <!--        TODO csrf token-->
+        <li class="choosen-menu">Главная</li>
+        <li><a th:href="@{/admin/mail}">Почта</a></li>
+        <li><a th:href="@{/admin/clients}">База данных</a></li>
+        <li>
+            <form th:action="@{/logout}" th:method="POST">
+                <a th:href="@{/logout}" class="button">Выйти</a>
+            </form>
+        </li>
+    </ul>
+</div>
+
+<!-- Основной контент -->
+<div class="main-content">
+    <h1 class="page-title">Пользователи и их курсы</h1>
+
+
+    <!-- Таблица пользователей -->
+    <div class="user-info-main">
+        <table class="user-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Имя</th>
+                <th>Email</th>
+                <th>Приобретенные курсы</th>
+            </tr>
+            </thead>
+            <tbody>
+            <!-- Безопасное определение max с учетом пустого списка -->
+            <div th:with="max=${users.size() == 0 ? 0 : (users.size() > 10 ? 9 : users.size() - 1)}">
+                <tr th:each="i : ${#numbers.sequence(0, max)}">
+                    <td th:text="${users[i]?.getId()}"></td>
+                    <td th:text="${users[i]?.getName()}"></td>
+                    <td th:text="${users[i]?.getEmail()}"></td>
+                    <td>
+                <span th:if="${users[i]?.getActivities()} != null"
+                      th:each="activity, iterStat : ${users[i].getActivities()}"
+                      th:text="${activity?.getCourse()?.name()} + (${not iterStat.last} ? ', ' : '')"></span>
+                    </td>
+                </tr>
+            </div>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
+
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Admin cabinet</title>-->
+<!--    <link rel="icon" th:href="@{/images/th_title_logotip.ico}" type="image/x-icon"/>-->
+<!--    <link rel="stylesheet" type="text/css" th:href="@{/css/th_admin_panel.css}"/>-->
+
+<!--</head>-->
+<!--<body>-->
+<!--<div class="logout-form">-->
+<!--    <form th:action="@{/logout}" th:method="POST">-->
+<!--        <a th:href="@{/logout}" class="button-logout">Выйти</a>-->
+<!--        &lt;!&ndash;    <input type="submit" value="Logout"/>&ndash;&gt;-->
+<!--    </form>-->
+<!--</div>-->
+<!--<div class="mail-form">-->
+<!--    <a th:href="@{/mail/}" class="btn">Почта</a>-->
+<!--</div>-->
+<!--<div class="user-info">-->
+<!--    <table class="user-table">-->
+<!--        <thead>-->
+<!--        <tr>-->
+<!--            <th>ID</th>-->
+<!--            <th>Имя</th>-->
+<!--            <th>Email</th>-->
+<!--        </tr>-->
+<!--        </thead>-->
+<!--        <tbody>-->
+<!--        <tr th:each="user : ${users}">-->
+<!--            <td th:text="${user.getId()}"></td>-->
+<!--            <td th:text="${user.getName()}"></td>-->
+<!--            <td th:text="${user.getEmail()}"></td>-->
+<!--        </tr>-->
+<!--        </tbody>-->
+<!--    </table>-->
+<!--</div>-->
+<!--</body>-->
+<!--</html>-->
