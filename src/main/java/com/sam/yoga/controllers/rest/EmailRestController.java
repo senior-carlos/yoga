@@ -21,7 +21,7 @@ public class EmailRestController {
     @PostMapping("/send")
     public ResponseEntity<String> sendEmails(@RequestBody EmailRequest emailRequest) {
         emailService.sendEmailsWithResults(emailRequest.getTo(), emailRequest.getSubject(), emailRequest.getText());
-        Exception
+//        Exception
         return ResponseEntity.ok("Письмо отправлено");
 
     }
